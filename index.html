@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning.web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="header__title">Learning.web</h1>
+    <div class="project-selector-wrap">
+      <select class="project-dropdown" id="project-dropdown"></select>
+      <button class="btn btn--icon" id="delete-project-btn" title="プロジェクトを削除" disabled>✕</button>
+    </div>
+    <div class="header__right">
+      <span id="progress-text" class="header__progress">0 / 0 問クリア</span>
+      <a class="btn btn--create" href="create.html">＋ 問題を作成</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- 左ペイン：問題エリア -->
+    <section class="pane pane--problem" id="problem-pane">
+
+      <div class="problem-nav">
+        <button class="btn btn--nav" id="nav-prev">←</button>
+        <span class="problem-nav__counter">
+          <span id="nav-current">1</span> / <span id="nav-total">1</span>
+        </span>
+        <button class="btn btn--nav" id="nav-next">→</button>
+        <select class="problem-nav__select" id="problem-select"></select>
+      </div>
+
+      <div class="problem-meta">
+        <span class="problem-category" id="problem-category">変数</span>
+        <span class="problem-id" id="problem-id">#001</span>
+        <span class="clear-badge hidden" id="clear-badge">✓ クリア済み</span>
+      </div>
+
+      <h2 class="problem-title" id="problem-title">問題タイトル</h2>
+
+      <div class="lesson-note-area hidden" id="lesson-note-area">
+        <h3 class="section-label">解説</h3>
+        <div class="lesson-note-text" id="lesson-note-text"></div>
+      </div>
+
+      <div class="problem-description" id="problem-description">
+        ここに問題文が入る。
+      </div>
+
+      <div class="problem-examples">
+        <h3 class="section-label">入出力例</h3>
+        <div class="examples-list" id="examples-list">
+          <div class="example">
+            <span class="example__label">入力</span>
+            <code class="example__code">5</code>
+            <span class="example__arrow">→</span>
+            <span class="example__label">出力</span>
+            <code class="example__code">25</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-area">
+        <h3 class="section-label" id="code-section-label">コードを書く</h3>
+        <textarea class="code-editor" id="code-editor" spellcheck="false"></textarea>
+        <div class="code-actions">
+          <button class="btn btn--run" id="run-btn">実行</button>
+          <button class="btn btn--manual-clear hidden" id="manual-clear-btn">クリアにする</button>
+        </div>
+      </div>
+
+      <div class="html-preview-area hidden" id="html-preview-area">
+        <h3 class="section-label">プレビュー</h3>
+        <iframe class="html-preview" id="html-preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+
+      <div class="result-area" id="result-area">
+        <div class="result result--idle" id="result">
+          コードを実行すると結果が表示されます
+        </div>
+      </div>
+
+      <div class="hint-actions">
+        <button class="btn btn--hint" id="hint-btn">ヒント</button>
+        <button class="btn btn--answer" id="answer-btn">解答</button>
+        <button class="btn btn--explain" id="explain-btn">解説</button>
+      </div>
+
+      <div class="hint-area hidden" id="hint-area">
+        <h3 class="section-label">ヒント</h3>
+        <p id="hint-text"></p>
+      </div>
+
+      <div class="answer-area hidden" id="answer-area">
+        <h3 class="section-label">解答</h3>
+        <pre class="answer-code" id="answer-code"></pre>
+      </div>
+
+      <div class="explain-area hidden" id="explain-area">
+        <h3 class="section-label">解説</h3>
+        <p id="explain-text"></p>
+      </div>
+
+    </section>
+
+    <!-- 右ペイン：タブ付きパネル -->
+    <section class="pane pane--chat" id="right-pane">
+
+      <!-- 折りたたみ時に表示するストリップ -->
+      <div class="pane-collapsed-strip" id="pane-collapsed-strip">
+        <button class="btn btn--expand-pane" id="expand-pane-btn" title="パネルを開く">◀</button>
+      </div>
+
+      <!-- 展開時コンテンツ -->
+      <div class="pane-inner" id="pane-inner">
+
+        <div class="pane-tab-bar">
+          <button class="pane-tab pane-tab--active" data-target="panel-claude" id="tab-claude">Claude に聞く</button>
+          <button class="pane-tab" data-target="panel-memo" id="tab-memo">メモ</button>
+          <button class="btn btn--collapse-pane" id="collapse-pane-btn" title="閉じる">▶</button>
+        </div>
+
+        <!-- Claude チャットパネル -->
+        <div class="pane-panel" id="panel-claude">
+          <div class="chat-header">
+            <button class="btn btn--new-chat" id="new-chat-btn">新規チャット</button>
+          </div>
+          <div class="chat-history-bar">
+            <select class="chat-history-select" id="chat-history-select">
+              <option value="">チャット履歴を選択</option>
+            </select>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-message chat-message--system">
+              APIキーを入力してチャットを開始してください。
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <textarea
+              class="chat-input"
+              id="chat-input"
+              placeholder="Claudeに質問する..."
+              rows="3"
+            ></textarea>
+            <button class="btn btn--send" id="send-btn">送信</button>
+          </div>
+          <div class="api-key-area" id="api-key-area">
+            <input
+              class="api-key-input"
+              type="password"
+              id="api-key-input"
+              placeholder="Anthropic APIキーを入力"
+            >
+            <button class="btn btn--set-key" id="set-key-btn">設定</button>
+          </div>
+        </div>
+
+        <!-- メモパネル -->
+        <div class="pane-panel hidden" id="panel-memo">
+          <textarea
+            class="memo-editor"
+            id="memo-editor"
+            placeholder="自由にメモを書けます..."
+          ></textarea>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>問題を自動作成 | JS Learning</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/create.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="header__back" href="index.html">← メイン画面</a>
+    <h1 class="header__title">問題を自動作成</h1>
+    <div></div>
+  </header>
+
+  <main class="create-main">
+
+    <!-- Claude Code スキルでインポート -->
+    <section class="card card--import">
+      <div class="import-header">
+        <div>
+          <h2 class="card__title">Claude Code スキルからインポート</h2>
+          <p class="card__desc">Claude Code で <code class="inline-code">/create-problems 目標文</code> を実行して生成した <code class="inline-code">problems_import.json</code> を読み込む。</p>
+        </div>
+        <span class="badge badge--recommend">APIキー不要</span>
+      </div>
+      <div class="import-row">
+        <label class="btn btn--file" for="import-file">
+          JSONファイルを選択
+          <input type="file" id="import-file" accept=".json" style="display:none">
+        </label>
+        <span class="import-filename" id="import-filename">未選択</span>
+      </div>
+      <div class="project-name-row hidden" id="import-name-row">
+        <input class="input" type="text" id="import-project-name" placeholder="プロジェクト名を入力">
+        <button class="btn btn--save" id="import-btn">学習開始</button>
+      </div>
+      <p class="import-error hidden" id="import-error"></p>
+    </section>
+
+    <div class="divider"><span>または APIキーで生成</span></div>
+
+    <!-- APIキーエリア -->
+    <section class="card" id="apikey-section">
+      <h2 class="card__title">Anthropic APIキー</h2>
+      <div class="apikey-row">
+        <input
+          class="input"
+          type="password"
+          id="apikey-input"
+          placeholder="sk-ant-..."
+        >
+        <button class="btn btn--set-key" id="apikey-btn">設定</button>
+      </div>
+      <p class="apikey-status hidden" id="apikey-status">✓ APIキーが設定済みです</p>
+    </section>
+
+    <!-- 目標入力エリア -->
+    <section class="card">
+      <h2 class="card__title">学習目標を入力</h2>
+      <p class="card__desc">「何を作りたいか」「何を学びたいか」を自由に書いてください。</p>
+      <textarea
+        class="input input--textarea"
+        id="goal-input"
+        placeholder="例: DOM操作を使ってTodoリストを作りたい&#10;例: 配列のメソッドをひととおり理解したい"
+        rows="4"
+      ></textarea>
+
+      <div class="options-row">
+        <label class="option-label">
+          問題数
+          <span class="option-value" id="count-value">5</span>
+        </label>
+        <input
+          class="slider"
+          type="range"
+          id="count-slider"
+          min="3"
+          max="10"
+          value="5"
+        >
+      </div>
+
+      <button class="btn btn--generate" id="generate-btn">ロードマップを生成</button>
+    </section>
+
+    <!-- 進捗エリア（生成中） -->
+    <section class="card hidden" id="progress-section">
+      <h2 class="card__title">生成中...</h2>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="progress-status" id="progress-status">ロードマップを生成しています...</p>
+
+      <div class="milestone-list" id="milestone-list"></div>
+    </section>
+
+    <!-- 結果エリア -->
+    <section class="card hidden" id="result-section">
+      <div class="result-header">
+        <h2 class="card__title">生成完了</h2>
+        <div class="result-actions">
+          <button class="btn btn--secondary" id="regenerate-btn">やり直す</button>
+          <input class="input" type="text" id="save-project-name" placeholder="プロジェクト名を入力">
+          <button class="btn btn--save" id="save-btn">保存して学習開始</button>
+        </div>
+      </div>
+      <div class="problem-preview-list" id="problem-preview-list"></div>
+    </section>
+
+  </main>
+
+  <script src="js/create.js"></script>
+</body>
+</html>
